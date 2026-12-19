@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" width="300" height="330">
+    <!-- K'inchiltun (1 152 000 000 days): an original placeholder drawing, not a historical Maya glyph. MIT license. -->
+    <g fill="none" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <!-- The block: a rounded cartouche with a headband. -->
+        <rect x="30" y="40" width="240" height="260" rx="46"/>
+        <path d="M 30 100 L 270 100"/>
+        <!-- A four-petalled flower with rays: "k'in" (sun, day) inside the name. -->
+        <path d="M 150 130 Q 182 170 150 205 Q 118 170 150 130 Z"/>
+        <path d="M 150 280 Q 182 240 150 205 Q 118 240 150 280 Z"/>
+        <path d="M 75 205 Q 115 173 150 205 Q 115 237 75 205 Z"/>
+        <path d="M 225 205 Q 185 173 150 205 Q 185 237 225 205 Z"/>
+        <path d="M 92 147 L 108 163"/>
+        <path d="M 208 147 L 192 163"/>
+        <path d="M 92 263 L 108 247"/>
+        <path d="M 208 263 L 192 247"/>
+    </g>
+    <circle cx="150" cy="205" r="11" fill="#1a1a1a"/>
+    <!-- Eight beads on the headband: the 8th place of the Long Count. -->
+    <g fill="#1a1a1a">
+        <circle cx="55" cy="70" r="8"/>
+        <circle cx="82" cy="70" r="8"/>
+        <circle cx="109" cy="70" r="8"/>
+        <circle cx="136" cy="70" r="8"/>
+        <circle cx="164" cy="70" r="8"/>
+        <circle cx="191" cy="70" r="8"/>
+        <circle cx="218" cy="70" r="8"/>
+        <circle cx="245" cy="70" r="8"/>
+    </g>
+</svg>
