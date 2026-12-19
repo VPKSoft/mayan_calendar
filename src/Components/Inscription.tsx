@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
 import { type LongCountPeriod, longCountPeriodNames, type MayanDate, shortPeriods } from "../MayanCalendar/Index.ts";
 import type { BaseProps } from "../Types/BaseTypes.ts";
-import { getDayGlyph, getMonthGlyph, getPeriodGlyph } from "../Utilities/Glyphs.ts";
+import { getDayGlyph, getLordGlyph, getMonthGlyph, getPeriodGlyph } from "../Utilities/Glyphs.ts";
 import { MayaNumeral } from "./MayaNumeral.tsx";
 
 /** The props for the {@link Inscription} component. */
@@ -27,20 +27,20 @@ const GlyphImage = ({ src, name }: { src: string | undefined; name: string }) =>
         </div>
     );
 
-/** One block of the inscription: a numeral, a glyph and a caption. */
+/** One block of the inscription: a numeral (if any), a glyph and a caption. */
 const Block = ({
     value,
     src,
     name,
     caption,
 }: {
-    value: number;
+    value?: number;
     src: string | undefined;
     name: string;
     caption: string;
 }) => (
-    <div className="Inscription-block">
-        <MayaNumeral className="Inscription-numeral" value={value} size={52} label={caption} />
+    <div className={classNames("Inscription-block", { "Inscription-block-glyphOnly": value === undefined })}>
+        {value !== undefined && <MayaNumeral className="Inscription-numeral" value={value} size={52} label={caption} />}
         <GlyphImage src={src} name={name} />
         <div className="Inscription-caption">{caption}</div>
     </div>
@@ -48,7 +48,8 @@ const Block = ({
 
 /**
  * Shows a date the way the Maya carved it on stelae: the Long Count periods from the largest down, each with a
- * bar-and-dot numeral and the period glyph, followed by the Tzolk'in and Haab' dates of the Calendar Round.
+ * bar-and-dot numeral and the period glyph, followed by the Tzolk'in and Haab' dates of the Calendar Round and the
+ * Lord of the Night.
  */
 let Inscription = ({ className, date, extended }: InscriptionProps) => {
     const { t } = useTranslation();
@@ -91,6 +92,11 @@ let Inscription = ({ className, date, extended }: InscriptionProps) => {
                     name={haab.month}
                     caption={`${haab.day} ${haab.month}`}
                 />
+                <Block
+                    src={getLordGlyph(date.lordOfTheNight)}
+                    name={`G${date.lordOfTheNight}`}
+                    caption={`G${date.lordOfTheNight} · ${t("inscription.lordOfTheNight")}`}
+                />
             </div>
         </div>
     );
@@ -125,6 +131,12 @@ Inscription = styled(Inscription)`
         padding: 6px;
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.35);
+    }
+    .Inscription-block-glyphOnly {
+        grid-template-columns: 1fr;
+    }
+    .Inscription-block-glyphOnly .Inscription-caption {
+        grid-column: 1;
     }
     .Inscription-numeral {
         justify-self: center;

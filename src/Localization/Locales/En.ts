@@ -30,6 +30,7 @@ const en = {
         dayGlyphs: "Tzolk'in day signs by {{author}} ({{license}}) from",
         monthGlyphs: "Haab' month signs by {{author}} ({{license}}) from",
         periodGlyphs: "Long Count period glyphs by {{author}} ({{license}}) from",
+        lordGlyphs: "Lords of the Night (G1–G9) by {{author}} ({{license}}, not MIT) from",
         numerals: "The bar-and-dot numerals are drawn by this application.",
     },
     pwa: {
@@ -68,6 +69,7 @@ const en = {
         title: "Inscription",
         longCount: "Long Count",
         calendarRound: "Calendar Round",
+        lordOfTheNight: "Lord of the Night",
     },
     details: {
         title: "Details",

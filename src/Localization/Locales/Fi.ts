@@ -29,6 +29,7 @@ const fi: Translation = {
         dayGlyphs: "Tzolk'in-päivien merkit: {{author}} ({{license}}), lähde:",
         monthGlyphs: "Haab'-kuukausien merkit: {{author}} ({{license}}), lähde:",
         periodGlyphs: "Pitkän laskennan jaksojen glyfit: {{author}} ({{license}}), lähde:",
+        lordGlyphs: "Yön herrat (G1–G9): {{author}} ({{license}}, ei MIT), lähde:",
         numerals: "Pylväs- ja pistenumerot piirtää tämä sovellus.",
     },
     pwa: {
@@ -68,6 +69,7 @@ const fi: Translation = {
         title: "Kaiverrus",
         longCount: "Pitkä laskenta",
         calendarRound: "Kalenterikierros",
+        lordOfTheNight: "Yön herra",
     },
     details: {
         title: "Tiedot",

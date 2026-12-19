@@ -1,7 +1,7 @@
 /** The credit of a set of glyph images (see README.md, "Credits", for every file). */
 type GlyphCredit = {
     /** The i18n key of the credit text in the About dialog. */
-    key: "about.dayGlyphs" | "about.monthGlyphs" | "about.periodGlyphs";
+    key: "about.dayGlyphs" | "about.monthGlyphs" | "about.periodGlyphs" | "about.lordGlyphs";
     /** The author of the images. */
     author: string;
     /** The license name. */
@@ -14,7 +14,7 @@ type GlyphCredit = {
     url: string;
 };
 
-/** The credits of the glyph images in `src/Images/Glyphs`. */
+/** The credits of the glyph images in `src/Images/Glyphs`. The Lords of the Night are CC BY-SA 4.0, unlike the code. */
 const glyphCredits: readonly GlyphCredit[] = [
     {
         key: "about.dayGlyphs",
@@ -37,6 +37,14 @@ const glyphCredits: readonly GlyphCredit[] = [
         license: "public domain",
         source: "Wikimedia Commons",
         url: "https://commons.wikimedia.org/wiki/File:Maya-Baktun.png",
+    },
+    {
+        key: "about.lordGlyphs",
+        author: "HERVE GALLET, adapted by Piquito veloz",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:G1_lord_of_the_night.png",
     },
 ];
 
