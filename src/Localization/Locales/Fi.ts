@@ -30,7 +30,8 @@ const fi: Translation = {
         monthGlyphs: "Haab'-kuukausien merkit: {{author}} ({{license}}), lähde:",
         periodGlyphs: "Pitkän laskennan jaksojen glyfit: {{author}} ({{license}}), lähde:",
         lordGlyphs: "Yön herrat (G1–G9): {{author}} ({{license}}, ei MIT), lähde:",
-        numerals: "Pylväs- ja pistenumerot piirtää tämä sovellus.",
+        numerals:
+            "Pylväs- ja pistenumerot sekä kalabtunin, k'inchiltunin ja alautunin glyfit piirtää tämä sovellus; näillä kolmella jaksolla ei ole historiallisia glyfejä.",
     },
     pwa: {
         newContent: "Uusi versio on saatavilla. Päivitä napsauttamalla Lataa uudelleen.",

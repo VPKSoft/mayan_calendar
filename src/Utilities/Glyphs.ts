@@ -3,13 +3,16 @@ import type { LongCountPeriod } from "../MayanCalendar/Index.ts";
 /**
  * The glyph images (see README.md, "Credits"): the Tzolk'in day signs as `Days/DayNNName.png` (NN = 01 for Imix'
  * to 20 for Ajaw), the Haab' month signs as `Months/MonthNNName.png` (NN = 00 for Pop to 18 for Wayeb') and the
- * Long Count period glyphs as `Periods/<Period>.png` and the Lords of the Night as `Lords/G<N>.png` (CC BY-SA 4.0, see
+ * Long Count period glyphs as `Periods/<Period>.png` (`.svg` for the placeholders of kalabtun, k'inchiltun and alautun) and the Lords of the Night as `Lords/G<N>.png` (CC BY-SA 4.0, see
  * `src/Images/Glyphs/Lords/LICENSE.md`).
  */
 const dayGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Days/*.png", { eager: true, import: "default" });
 const monthGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Months/*.png", { eager: true, import: "default" });
 const lordGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Lords/*.png", { eager: true, import: "default" });
-const periodGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Periods/*.png", { eager: true, import: "default" });
+const periodGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Periods/*.{png,svg}", {
+    eager: true,
+    import: "default",
+});
 
 /** Finds the image whose file name starts with the prefix. */
 const findGlyph = (files: Record<string, string>, prefix: string) =>

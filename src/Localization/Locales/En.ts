@@ -31,7 +31,8 @@ const en = {
         monthGlyphs: "Haab' month signs by {{author}} ({{license}}) from",
         periodGlyphs: "Long Count period glyphs by {{author}} ({{license}}) from",
         lordGlyphs: "Lords of the Night (G1–G9) by {{author}} ({{license}}, not MIT) from",
-        numerals: "The bar-and-dot numerals are drawn by this application.",
+        numerals:
+            "The bar-and-dot numerals and the kalabtun, k'inchiltun and alautun glyphs are drawn by this application; these three periods have no historical glyphs.",
     },
     pwa: {
         newContent: "New content available, click on reload button to update.",
