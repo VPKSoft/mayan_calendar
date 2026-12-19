@@ -1,0 +1,14 @@
+{
+    "name": "Mayan Calendar",
+    "shortName": "Mayan Calendar",
+    "description": "Convert dates between the Maya calendar (Long Count, Tzolk'in and Haab') and the Gregorian calendar.",
+    "themeColor": "#1f7a5c",
+    "backgroundColor": "#ffffff",
+    "copyrightHolder": "Petteri Kautonen",
+    "copyrightYears": "2022-2026",
+    "authorUrl": "https://github.com/VPKSoft",
+    "repositoryUrl": "https://github.com/VPKSoft/mayan_calendar",
+    "appUrl": "https://vpksoft.github.io/mayan_calendar/",
+    "icon": "public/app-icon.svg",
+    "iconCredit": null
+}
