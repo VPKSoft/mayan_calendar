@@ -71,6 +71,12 @@ const fi: Translation = {
         longCount: "Pitkä laskenta",
         calendarRound: "Kalenterikierros",
         lordOfTheNight: "Yön herra",
+        download: "Lataa kuvana (PNG)",
+        copy: "Kopioi kuva leikepöydälle",
+        copyUnsupported: "Tämä selain ei voi kopioida kuvia leikepöydälle.",
+        copied: "Kaiverruksen kuva kopioitiin leikepöydälle.",
+        copyFailed: "Kuvan kopioiminen leikepöydälle epäonnistui.",
+        downloadFailed: "Kuvan luominen epäonnistui.",
     },
     details: {
         title: "Tiedot",

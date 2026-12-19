@@ -12,7 +12,8 @@ A React and TypeScript re-implementation of [VPKSoft/MayanCalendar](https://gith
   k'inchiltun and alautun
 - The Calendar Round (Tzolk'in and Haab'), the Lord of the Night (G1–G9), the Julian calendar date and the Julian Day Number
 - 27 correlations (GMT 584283 by default) or any custom Julian Day Number
-- The date drawn as an inscription: bar-and-dot numerals with the period, day and month glyphs
+- The date drawn as an inscription: bar-and-dot numerals with the period, day, month and Lord of the Night glyphs;
+  download it as a PNG image or copy it to the clipboard
 - English and Finnish, light and dark theme, installable and offline (PWA)
 
 ## The calendar library

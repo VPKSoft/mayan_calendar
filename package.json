@@ -2,7 +2,7 @@
     "name": "mayan_calendar",
     "description": "Convert dates between the Maya calendar (Long Count, Tzolk'in and Haab') and the Gregorian calendar.",
     "private": true,
-    "version": "0.2.0",
+    "version": "0.3.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -24,6 +24,7 @@
         "antd": "^6.7.0",
         "astronomia": "^4.3.1",
         "classnames": "^2.5.1",
+        "html-to-image": "^1.11.13",
         "i18next": "^27.0.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
