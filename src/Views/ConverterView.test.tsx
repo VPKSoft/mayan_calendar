@@ -73,3 +73,16 @@ describe("inscription image", () => {
         expect(await screen.findByText("Copying the image to the clipboard failed.")).toBeInTheDocument();
     });
 });
+
+describe("higher periods", () => {
+    afterEach(() => localStorage.clear());
+
+    it("marks the kalabtun, k'inchiltun and alautun glyphs as artistic interpretations", async () => {
+        renderView();
+        expect(screen.queryByRole("note")).not.toBeInTheDocument();
+        await userEvent.click(screen.getByRole("switch", { name: "Higher periods" }));
+        expect(screen.getByRole("note")).toHaveTextContent(/not real Maya glyphs/);
+        expect(screen.getByText("0 Alautun *")).toBeInTheDocument();
+        expect(screen.getByText("0 Piktun", { selector: ".Inscription-caption" })).toBeInTheDocument();
+    });
+});
