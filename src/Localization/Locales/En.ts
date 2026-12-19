@@ -71,6 +71,12 @@ const en = {
         longCount: "Long Count",
         calendarRound: "Calendar Round",
         lordOfTheNight: "Lord of the Night",
+        download: "Download as an image (PNG)",
+        copy: "Copy the image to the clipboard",
+        copyUnsupported: "This browser cannot copy images to the clipboard.",
+        copied: "The inscription image was copied to the clipboard.",
+        copyFailed: "Copying the image to the clipboard failed.",
+        downloadFailed: "Creating the image failed.",
     },
     details: {
         title: "Details",

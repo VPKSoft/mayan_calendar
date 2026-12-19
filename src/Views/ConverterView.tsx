@@ -1,4 +1,11 @@
-import { faArrowRightArrowLeft, faCalendarDay, faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import {
+    faArrowRightArrowLeft,
+    faCalendarDay,
+    faChevronLeft,
+    faChevronRight,
+    faCopy,
+    faDownload,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, Card, Descriptions, Form, Input, InputNumber, Select, Space, Switch, Tooltip } from "antd";
 import classNames from "classnames";
@@ -6,6 +13,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
 import { Inscription } from "../Components/Inscription.tsx";
+import { useNotify } from "../Hooks/Notify.ts";
 import {
     type CalendarDate,
     correlations,
@@ -30,6 +38,7 @@ import {
 } from "../MayanCalendar/Index.ts";
 import type { BaseProps } from "../Types/BaseTypes.ts";
 import { getMonthName, getMonthNameInDate, getWeekdayName } from "../Utilities/DateNames.ts";
+import { canCopyImage, copyPng, downloadPng, inscriptionFileName } from "../Utilities/ImageExport.ts";
 import { useLocalStorage } from "../Utilities/UseLocalStorage.tsx";
 
 /** The Gregorian date being edited: the fields can be empty while the user types. */
@@ -85,6 +94,9 @@ const editorPeriods = (extended: boolean): readonly LongCountPeriod[] => (extend
  */
 let ConverterView = ({ className }: BaseProps) => {
     const { t, i18n } = useTranslation();
+    const [notifyContext, notify] = useNotify();
+    const inscriptionRef = React.useRef<HTMLDivElement>(null);
+    const [exporting, setExporting] = React.useState<"download" | "copy" | null>(null);
     const language = i18n.language;
     const [setItem, , getItem] = useLocalStorage();
 
@@ -229,6 +241,30 @@ let ConverterView = ({ className }: BaseProps) => {
         [language]
     );
 
+    // Inscription image: download as PNG or copy to the clipboard
+    const exportInscription = React.useCallback(
+        async (kind: "download" | "copy") => {
+            const element = inscriptionRef.current;
+            if (!element) {
+                return;
+            }
+            setExporting(kind);
+            try {
+                if (kind === "download") {
+                    await downloadPng(element, inscriptionFileName(date.toString()));
+                } else {
+                    await copyPng(element);
+                    notify("success", t("inscription.copied"));
+                }
+            } catch {
+                notify("error", t(kind === "download" ? "inscription.downloadFailed" : "inscription.copyFailed"));
+            } finally {
+                setExporting(null);
+            }
+        },
+        [date, notify, t]
+    );
+
     const knownCorrelation = findCorrelation(correlation);
     const correlationOptions = React.useMemo(
         () => [
@@ -246,6 +282,7 @@ let ConverterView = ({ className }: BaseProps) => {
 
     return (
         <div className={classNames(ConverterView.name, className)}>
+            {notifyContext}
             <div className="ConverterView-editors">
                 <Card
                     className="ConverterView-card"
@@ -407,8 +444,35 @@ let ConverterView = ({ className }: BaseProps) => {
             </Card>
 
             <div className="ConverterView-output">
-                <Card className="ConverterView-card ConverterView-inscription" title={t("inscription.title")}>
-                    <Inscription date={date} extended={extended} />
+                <Card
+                    className="ConverterView-card ConverterView-inscription"
+                    title={t("inscription.title")}
+                    extra={
+                        <Space size="small">
+                            <Tooltip title={t("inscription.download")}>
+                                <Button
+                                    icon={<FontAwesomeIcon icon={faDownload} />}
+                                    aria-label={t("inscription.download")}
+                                    loading={exporting === "download"}
+                                    disabled={exporting !== null}
+                                    onClick={() => void exportInscription("download")}
+                                />
+                            </Tooltip>
+                            <Tooltip title={canCopyImage() ? t("inscription.copy") : t("inscription.copyUnsupported")}>
+                                <Button
+                                    icon={<FontAwesomeIcon icon={faCopy} />}
+                                    aria-label={t("inscription.copy")}
+                                    loading={exporting === "copy"}
+                                    disabled={exporting !== null || !canCopyImage()}
+                                    onClick={() => void exportInscription("copy")}
+                                />
+                            </Tooltip>
+                        </Space>
+                    }
+                >
+                    <div ref={inscriptionRef}>
+                        <Inscription date={date} extended={extended} />
+                    </div>
                 </Card>
                 <Card className="ConverterView-card ConverterView-details" title={t("details.title")}>
                     <Descriptions column={1} size="small" bordered>
