@@ -3,10 +3,12 @@ import type { LongCountPeriod } from "../MayanCalendar/Index.ts";
 /**
  * The glyph images (see README.md, "Credits"): the Tzolk'in day signs as `Days/DayNNName.png` (NN = 01 for Imix'
  * to 20 for Ajaw), the Haab' month signs as `Months/MonthNNName.png` (NN = 00 for Pop to 18 for Wayeb') and the
- * Long Count period glyphs as `Periods/<Period>.png`.
+ * Long Count period glyphs as `Periods/<Period>.png` and the Lords of the Night as `Lords/G<N>.png` (CC BY-SA 4.0, see
+ * `src/Images/Glyphs/Lords/LICENSE.md`).
  */
 const dayGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Days/*.png", { eager: true, import: "default" });
 const monthGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Months/*.png", { eager: true, import: "default" });
+const lordGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Lords/*.png", { eager: true, import: "default" });
 const periodGlyphFiles = import.meta.glob<string>("../Images/Glyphs/Periods/*.png", { eager: true, import: "default" });
 
 /** Finds the image whose file name starts with the prefix. */
@@ -23,4 +25,7 @@ const getMonthGlyph = (monthIndex: number) => findGlyph(monthGlyphFiles, `Month$
 const getPeriodGlyph = (period: LongCountPeriod) =>
     findGlyph(periodGlyphFiles, `${period[0].toUpperCase()}${period.slice(1)}.`);
 
-export { getDayGlyph, getMonthGlyph, getPeriodGlyph };
+/** Gets the URL of the glyph of a Lord of the Night (1-9 for G1-G9), if there is one. */
+const getLordGlyph = (lord: number) => findGlyph(lordGlyphFiles, `G${lord}.`);
+
+export { getDayGlyph, getLordGlyph, getMonthGlyph, getPeriodGlyph };

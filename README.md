@@ -58,7 +58,12 @@ A merge that changes the version in `package.json` creates a `vX.Y.Z` tag and a 
   Hieroglyphs* (1905), public domain, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1_pop.png).
 - Long Count period glyphs (`src/Images/Glyphs/Periods`): by Japf, public domain, from
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maya-Baktun.png).
+- Lords of the Night G1–G9 (`src/Images/Glyphs/Lords`): by HERVE GALLET, adapted by Piquito veloz, from
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:G1_lord_of_the_night.png),
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). **These images are not MIT-licensed**; see
+  [their license](src/Images/Glyphs/Lords/LICENSE.md).
 - The bar-and-dot numerals and the app icon are drawn for this application (MIT).
 
 ## License
-[MIT](LICENSE) © 2022-2026 Petteri Kautonen
+[MIT](LICENSE) © 2022-2026 Petteri Kautonen, except the Lords of the Night glyphs in `src/Images/Glyphs/Lords`, which
+are [CC BY-SA 4.0](src/Images/Glyphs/Lords/LICENSE.md).
