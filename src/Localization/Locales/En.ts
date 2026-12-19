@@ -32,7 +32,7 @@ const en = {
         periodGlyphs: "Long Count period glyphs by {{author}} ({{license}}) from",
         lordGlyphs: "Lords of the Night (G1–G9) by {{author}} ({{license}}, not MIT) from",
         numerals:
-            "The bar-and-dot numerals and the kalabtun, k'inchiltun and alautun glyphs are drawn by this application; these three periods have no historical glyphs.",
+            "The bar-and-dot numerals are drawn by this application. The kalabtun, k'inchiltun and alautun glyphs are artistic interpretations made with Microsoft Copilot; these periods have no historical glyphs.",
     },
     pwa: {
         newContent: "New content available, click on reload button to update.",
@@ -77,6 +77,9 @@ const en = {
         copied: "The inscription image was copied to the clipboard.",
         copyFailed: "Copying the image to the clipboard failed.",
         downloadFailed: "Creating the image failed.",
+        interpretation: "a modern artistic interpretation, not a historical Maya glyph",
+        interpretationNote:
+            "The kalabtun, k'inchiltun and alautun glyphs are not real Maya glyphs: these periods were named by modern scholars and never written by the Maya. The pictures are artistic interpretations.",
     },
     details: {
         title: "Details",

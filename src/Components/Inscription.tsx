@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
 import { type LongCountPeriod, longCountPeriodNames, type MayanDate, shortPeriods } from "../MayanCalendar/Index.ts";
 import type { BaseProps } from "../Types/BaseTypes.ts";
-import { getDayGlyph, getLordGlyph, getMonthGlyph, getPeriodGlyph } from "../Utilities/Glyphs.ts";
+import { getDayGlyph, getLordGlyph, getMonthGlyph, getPeriodGlyph, interpretedPeriods } from "../Utilities/Glyphs.ts";
 import { MayaNumeral } from "./MayaNumeral.tsx";
 
 /** The props for the {@link Inscription} component. */
@@ -18,9 +18,9 @@ type InscriptionProps = {
 const higherPeriods: readonly LongCountPeriod[] = ["alautun", "kinchiltun", "kalabtun", "piktun"];
 
 /** A glyph image, or a framed name when there is no image. */
-const GlyphImage = ({ src, name }: { src: string | undefined; name: string }) =>
+const GlyphImage = ({ src, name, title }: { src: string | undefined; name: string; title?: string }) =>
     src ? (
-        <img className="Inscription-glyph" src={src} alt={name} title={name} />
+        <img className="Inscription-glyph" src={src} alt={name} title={title ?? name} />
     ) : (
         <div className="Inscription-glyph Inscription-glyph-missing" title={name}>
             {name}
@@ -33,16 +33,19 @@ const Block = ({
     src,
     name,
     caption,
+    note,
 }: {
     value?: number;
     src: string | undefined;
     name: string;
     caption: string;
+    /** A note shown as the glyph's tooltip; the caption gets an asterisk that refers to it. */
+    note?: string;
 }) => (
     <div className={classNames("Inscription-block", { "Inscription-block-glyphOnly": value === undefined })}>
         {value !== undefined && <MayaNumeral className="Inscription-numeral" value={value} size={52} label={caption} />}
-        <GlyphImage src={src} name={name} />
-        <div className="Inscription-caption">{caption}</div>
+        <GlyphImage src={src} name={name} title={note ? `${name}: ${note}` : undefined} />
+        <div className="Inscription-caption">{note ? `${caption} *` : caption}</div>
     </div>
 );
 
@@ -75,9 +78,15 @@ let Inscription = ({ className, date, extended }: InscriptionProps) => {
                         src={getPeriodGlyph(period)}
                         name={longCountPeriodNames[period]}
                         caption={`${longCount[period]} ${longCountPeriodNames[period]}`}
+                        note={interpretedPeriods.includes(period) ? t("inscription.interpretation") : undefined}
                     />
                 ))}
             </div>
+            {periods.some(p => interpretedPeriods.includes(p)) && (
+                <div className="Inscription-note" role="note">
+                    {`* ${t("inscription.interpretationNote")}`}
+                </div>
+            )}
             <div className="Inscription-section">{t("inscription.calendarRound")}</div>
             <div className="Inscription-grid">
                 <Block
@@ -158,6 +167,12 @@ Inscription = styled(Inscription)`
         border: 2px solid currentColor;
         border-radius: 14px;
         mix-blend-mode: normal;
+    }
+    .Inscription-note {
+        font-size: 12px;
+        font-style: italic;
+        margin: -2px 0 10px;
+        opacity: 0.85;
     }
     .Inscription-caption {
         grid-column: 1 / span 2;

@@ -31,7 +31,7 @@ const fi: Translation = {
         periodGlyphs: "Pitkän laskennan jaksojen glyfit: {{author}} ({{license}}), lähde:",
         lordGlyphs: "Yön herrat (G1–G9): {{author}} ({{license}}, ei MIT), lähde:",
         numerals:
-            "Pylväs- ja pistenumerot sekä kalabtunin, k'inchiltunin ja alautunin glyfit piirtää tämä sovellus; näillä kolmella jaksolla ei ole historiallisia glyfejä.",
+            "Pylväs- ja pistenumerot piirtää tämä sovellus. Kalabtunin, k'inchiltunin ja alautunin glyfit ovat Microsoft Copilotilla tehtyjä taiteellisia tulkintoja; näillä jaksoilla ei ole historiallisia glyfejä.",
     },
     pwa: {
         newContent: "Uusi versio on saatavilla. Päivitä napsauttamalla Lataa uudelleen.",
@@ -77,6 +77,9 @@ const fi: Translation = {
         copied: "Kaiverruksen kuva kopioitiin leikepöydälle.",
         copyFailed: "Kuvan kopioiminen leikepöydälle epäonnistui.",
         downloadFailed: "Kuvan luominen epäonnistui.",
+        interpretation: "nykyaikainen taiteellinen tulkinta, ei historiallinen mayaglyfi",
+        interpretationNote:
+            "Kalabtunin, k'inchiltunin ja alautunin glyfit eivät ole oikeita mayaglyfejä: nykyajan tutkijat nimesivät nämä jaksot, eivätkä mayat koskaan kirjoittaneet niitä. Kuvat ovat taiteellisia tulkintoja.",
     },
     details: {
         title: "Tiedot",
