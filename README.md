@@ -17,13 +17,14 @@ A React and TypeScript re-implementation of [VPKSoft/MayanCalendar](https://gith
 - English and Finnish, light and dark theme, installable and offline (PWA)
 
 ## The calendar library
-The calculations are in [`src/MayanCalendar`](src/MayanCalendar), which depends on nothing in the application
-(only on [astronomia](https://github.com/commenthol/astronomia), MIT, for the Julian Day Number arithmetic), so it can
-become an npm package of its own. No MIT-compatible Maya calendar package exists on npm
-(`@drewsonne/maya-dates` is GPL-3.0), so the Maya calculations are ported from the .NET library.
+The calculations are in the [`mayan-calendar`](https://www.npmjs.com/package/mayan-calendar) npm package
+([VPKSoft/mayan-calendar-lib](https://github.com/VPKSoft/mayan-calendar-lib)), which depends only on
+[astronomia](https://github.com/commenthol/astronomia) (MIT) for the Julian Day Number arithmetic. No MIT-compatible
+Maya calendar package existed on npm (`@drewsonne/maya-dates` is GPL-3.0), so the Maya calculations are ported from the
+.NET library.
 
 ```ts
-import { MayanDate } from "./src/MayanCalendar/Index.ts";
+import { MayanDate } from "mayan-calendar";
 
 const date = MayanDate.fromLongCount("13.0.0.0.0");
 date.gregorian; // { year: 2012, month: 12, day: 21 }

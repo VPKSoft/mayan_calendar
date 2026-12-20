@@ -9,11 +9,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, Card, Descriptions, Form, Input, InputNumber, Select, Space, Switch, Tooltip } from "antd";
 import classNames from "classnames";
-import * as React from "react";
-import { useTranslation } from "react-i18next";
-import { styled } from "styled-components";
-import { Inscription } from "../Components/Inscription.tsx";
-import { useNotify } from "../Hooks/Notify.ts";
 import {
     type CalendarDate,
     correlations,
@@ -35,7 +30,12 @@ import {
     shortPeriods,
     toEraYear,
     writtenPeriods,
-} from "../MayanCalendar/Index.ts";
+} from "mayan-calendar";
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import { styled } from "styled-components";
+import { Inscription } from "../Components/Inscription.tsx";
+import { useNotify } from "../Hooks/Notify.ts";
 import type { BaseProps } from "../Types/BaseTypes.ts";
 import { getMonthName, getMonthNameInDate, getWeekdayName } from "../Utilities/DateNames.ts";
 import { canCopyImage, copyPng, downloadPng, inscriptionFileName } from "../Utilities/ImageExport.ts";

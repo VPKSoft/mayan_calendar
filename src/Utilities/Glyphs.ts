@@ -1,4 +1,4 @@
-import type { LongCountPeriod } from "../MayanCalendar/Index.ts";
+import type { LongCountPeriod } from "mayan-calendar";
 
 /**
  * The glyph images (see README.md, "Credits"): the Tzolk'in day signs as `Days/DayNNName.png` (NN = 01 for Imix'
