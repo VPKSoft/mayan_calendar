@@ -1,7 +1,7 @@
 import classNames from "classnames";
+import { type LongCountPeriod, longCountPeriodNames, type MayanDate, shortPeriods } from "mayan-calendar";
 import { useTranslation } from "react-i18next";
 import { styled } from "styled-components";
-import { type LongCountPeriod, longCountPeriodNames, type MayanDate, shortPeriods } from "../MayanCalendar/Index.ts";
 import type { BaseProps } from "../Types/BaseTypes.ts";
 import { getDayGlyph, getLordGlyph, getMonthGlyph, getPeriodGlyph, interpretedPeriods } from "../Utilities/Glyphs.ts";
 import { MayaNumeral } from "./MayaNumeral.tsx";
